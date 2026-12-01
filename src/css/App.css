@@ -46,6 +46,22 @@ body {
   padding: 0 20px;
 }
 
+.leaves-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.leaves-overlay > div {
+  width: 100% !important;
+  height: 100% !important;
+}
+
 ::selection {
   background-color: var(--accent-terracotta, #d36a49);
   color: #ffffff;

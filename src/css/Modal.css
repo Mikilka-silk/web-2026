@@ -37,6 +37,57 @@
   margin-top: 20px;
 }
 
+.edit-cart-modal h2 {
+  margin-bottom: 25px;
+  text-align: center;
+  font-family: "Mariupol", serif;
+  font-size: 1.8rem;
+  color: #132b23;
+}
+
+.modal-form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.modal-form-group label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #132b23;
+  margin-bottom: 8px;
+}
+
+.modal-input,
+.modal-select {
+  padding: 12px 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #fcfcfc;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.modal-input:focus,
+.modal-select:focus {
+  outline: none;
+  border-color: #132b23;
+  box-shadow: 0 0 0 2px rgba(19, 43, 35, 0.2);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;

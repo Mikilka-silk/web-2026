@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../redux/actions"; 
 import PositionAwareButton from "../components/PositionAwareButton";
 import Loader from "../components/Loader";
 import Modal from "../components/Modal";
@@ -9,18 +11,16 @@ import { getArtworkById } from "../api/itemsAPI";
 const ItemPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const dispatch = useDispatch(); 
 
   const [artwork, setArtwork] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-
   const [quantity, setQuantity] = useState(1);
   const [frameType, setFrameType] = useState("Без рами");
-
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-
     const fetchArtwork = async () => {
       setIsLoading(true);
       try {
@@ -32,7 +32,6 @@ const ItemPage = () => {
         setIsLoading(false);
       }
     };
-
     fetchArtwork();
   }, [id]);
 
@@ -43,26 +42,36 @@ const ItemPage = () => {
   };
 
   if (isLoading) return <Loader />;
-
   if (!artwork) return <div className="error-message">Картину не знайдено</div>;
+
+  const framePrice = getFramePrice(frameType);
+  const unitPrice = artwork.price + framePrice;
+  const totalPrice = unitPrice * quantity;
 
   const handleQuantityChange = (event) => {
     const val = parseInt(event.target.value, 10);
-    if (val >= 1 && val <= 10) {
-      setQuantity(val);
-    }
+    if (val >= 1 && val <= 10) setQuantity(val);
   };
 
   const handleGoBack = () => {
-    navigate("/catalog");
+    navigate(-1);
   };
 
   const handleAddToCart = () => {
+    const cartItem = {
+      id: `${artwork.id}-${frameType}`,
+      artworkId: artwork.id,
+      title: artwork.title,
+      artist: artwork.artist,
+      imageSrc: artwork.imageSrc,
+      frameType,
+      unitPrice,
+      quantity,
+    };
+
+    dispatch(addToCart(cartItem));
     setIsModalOpen(true);
   };
-
-  const framePrice = getFramePrice(frameType);
-  const totalPrice = (artwork.price + framePrice) * quantity;
 
   return (
     <div className="item-page">
@@ -125,11 +134,33 @@ const ItemPage = () => {
         </div>
       </div>
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-        <p>
+        <h2
+          style={{
+            textAlign: "center",
+            marginBottom: "15px",
+            fontFamily: "'Playfair Display', serif",
+          }}
+        >
+          Товар додано!
+        </h2>
+        <p style={{ textAlign: "center", marginBottom: "10px" }}>
           Картину <strong>{artwork.title}</strong> ({frameType.toLowerCase()})
           додано в кошик!
         </p>
-        <p>Кількість: {quantity}</p>
+        <p style={{ textAlign: "center", marginBottom: "25px" }}>
+          Кількість: {quantity}
+        </p>
+
+        <div style={{ display: "flex", gap: "15px", justifyContent: "center" }}>
+          <PositionAwareButton
+            text="Продовжити"
+            onClick={() => setIsModalOpen(false)}
+          />
+          <PositionAwareButton
+            text="До кошика"
+            onClick={() => navigate("/cart")}
+          />
+        </div>
       </Modal>
     </div>
   );

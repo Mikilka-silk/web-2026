@@ -23,7 +23,6 @@ img {
 
 /* ТЕЛЕФОНИ */
 @media (max-width: 768px) {
-  /* HEADER */
   .win-header {
     flex-direction: column;
     align-items: center;
@@ -47,7 +46,6 @@ img {
     display: none !important;
   }
 
-  /* HERO SECTION */
   .win-hero {
     flex-direction: column;
     align-items: center;
@@ -69,13 +67,11 @@ img {
     font-size: 2.2rem;
   }
 
-  /* СІТКА КАРТИН */
   .tiles-grid,
   .catalog-grid {
     grid-template-columns: 1fr !important;
   }
 
-  /* КАТАЛОГ */
   .catalog-header {
     flex-direction: column;
     align-items: flex-start;
@@ -91,7 +87,6 @@ img {
     box-sizing: border-box;
   }
 
-  /* СТОРІНКА ТОВАРУ */
   .item-options {
     flex-direction: column;
     gap: 20px;
@@ -102,7 +97,6 @@ img {
     width: 100%;
   }
 
-  /* FOOTER */
   .footer-top {
     flex-direction: column;
     gap: 25px;
@@ -123,9 +117,55 @@ img {
     justify-content: center;
     width: 100%;
   }
+
+  .cart-item {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 15px;
+  }
+
+  .cart-item-image {
+    width: 100%;
+    height: 300px;
+  }
+
+  .cart-item-info {
+    text-align: center;
+  }
+
+  .cart-item-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .cart-item-actions .btn_aware {
+    width: 100%;
+  }
+
+  .cart-summary {
+    align-items: center;
+    text-align: center;
+  }
+
+  .cart-summary .btn_aware {
+    width: 100%;
+  }
+
+  .btn_aware {
+    background-color: var(--accent-terracotta) !important;
+    color: #ffffff !important;
+    border: none !important;
+  }
+
+  .btn_aware span {
+    color: #ffffff !important;
+  }
+
+  .btn_aware::before {
+    display: none !important;
+  }
 }
 
-/* МОДАЛКА */
 @media (max-width: 480px) {
   .modal-content {
     padding: 25px 20px;
@@ -141,9 +181,18 @@ img {
     width: 100%;
     padding: 12px 20px;
   }
+
+  .modal-actions {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .modal-actions .btn_aware {
+    width: 100%;
+    margin: 0;
+  }
 }
 
-/* ДУЖЕ МАЛЕНЬКІ ЕКРАНИ */
 @media (max-width: 480px) {
   .hero-content h1 {
     font-size: 1.8rem;
